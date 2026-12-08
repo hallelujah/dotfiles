@@ -5,7 +5,6 @@ disable_tools = [
   "gem:ruby-lsp-rails",
   "github:DarthSim/overmind",
   "lua",
-  "minio",
   "node",
   "npm:@agentclientprotocol/claude-agent-acp",
   "pnpm",
@@ -13,5 +12,6 @@ disable_tools = [
   "redis",
   "ruby",
   "rust",
+  "rustfs",
   "tmux",
 ]

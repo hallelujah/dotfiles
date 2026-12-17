@@ -6,7 +6,6 @@ disable_tools = [
   "github:DarthSim/overmind",
   "lua",
   "node",
-  "npm:@agentclientprotocol/claude-agent-acp",
   "pnpm",
   "postgres",
   "redis",

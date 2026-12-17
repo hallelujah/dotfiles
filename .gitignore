@@ -3,4 +3,3 @@
 vim/bundle/
 .claude/settings.local.json
 .claude/agents/
-.gemini/settings.json

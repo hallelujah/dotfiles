@@ -7,25 +7,6 @@ if [ -f "$HOME/.config/nvim/init.lua" ]; then
   nvim --headless "+Lazy! sync" +qa
 fi
 
-# Restart mcp-hub when config/mcphub/servers.json changed since last rcup.
-servers="$HOME/.config/mcphub/servers.json"
-marker="$HOME/.cache/dotfiles/mcphub-servers.mtime"
-if [ -e "$servers" ]; then
-  mkdir -p "$(dirname "$marker")"
-  current=$(stat -c %Y "$servers" 2>/dev/null || stat -f %m "$servers" 2>/dev/null || echo 0)
-  previous=$(cat "$marker" 2>/dev/null || echo 0)
-  if [ "$current" != "$previous" ]; then
-    if command -v systemctl >/dev/null 2>&1 && \
-       systemctl --user is-active mcp-hub >/dev/null 2>&1; then
-      systemctl --user restart mcp-hub
-    elif command -v launchctl >/dev/null 2>&1 && \
-         launchctl print "gui/$(id -u)/com.user.mcp-hub" >/dev/null 2>&1; then
-      launchctl kickstart -k "gui/$(id -u)/com.user.mcp-hub"
-    fi
-    echo "$current" > "$marker"
-  fi
-fi
-
 reset -Q
 
 if [ -f "$HOME/.git_template/HEAD" ] && \

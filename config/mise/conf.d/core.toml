@@ -21,7 +21,8 @@ pnpm = "latest"
 postgres = "18"
 redis = "latest"
 ripgrep = "latest"
-ruby = "latest"
+# postgres/latest is a symlink: naming its lib dir keeps the pg gem working after a Postgres upgrade removes the old version.
+ruby = { version = "latest", depends = ["postgres"], postinstall = "PG=$HOME/.local/share/mise/installs/postgres/latest; gem install ruby-lsp rubocop && gem install pg -- --with-pg-config=$PG/bin/pg_config --with-pg-include=$PG/include --with-pg-lib=$PG/lib" }
 rust = "latest"
 rustfs = "latest"
 tmux = "latest"

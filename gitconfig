@@ -57,3 +57,9 @@
     cmd = nvim -c "DiffviewOpen" "$LOCAL" "$REMOTE"
 [difftool]
     prompt = false
+[credential "https://github.com"]
+	helper = 
+	helper = !$HOME/.local/share/mise/installs/github-cli/latest/gh_*/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !$HOME/.local/share/mise/installs/github-cli/latest/gh_*/bin/gh auth git-credential

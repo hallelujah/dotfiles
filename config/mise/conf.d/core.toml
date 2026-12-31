@@ -30,3 +30,7 @@ tree-sitter = "latest"
 usage = "latest"
 uv = "latest"
 zoxide = "latest"
+
+# mise can't read gh's renewing login from hosts.yml, so ask gh for the token. The full path skips an older system gh.
+[settings.github]
+credential_command = '"$HOME"/.local/share/mise/installs/github-cli/latest/gh_*/bin/gh auth token --hostname github.com'
